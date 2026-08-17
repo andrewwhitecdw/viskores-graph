@@ -63,7 +63,8 @@ void ExecutionGraph::setANARIDevice(anari::Device d)
   m_scene = std::make_unique<interop::anari::ANARIScene>(d);
   for (auto *n : m_primaryNodes) {
     if (n->type() == NodeType::MAPPER) {
-      ((MapperNode *)n)->addMapperToScene(*m_scene, {});
+      auto *mn = static_cast<MapperNode *>(n);
+      mn->addMapperToScene(*m_scene, {});
       n->markChanged();
     }
   }
@@ -103,7 +104,7 @@ void ExecutionGraph::update(
       try {
         for (auto *n : m_primaryNodes) {
           if (n->type() == NodeType::MAPPER) {
-            auto *mn = (MapperNode *)n;
+            auto *mn = static_cast<MapperNode *>(n);
             if (m_currentPolicy != GraphExecutionPolicy::FILTER_NODES_ASYNC) {
               mn->update();
               if (!mn->isMapperEmpty()) {
@@ -143,7 +144,7 @@ void ExecutionGraph::sync()
     if (m_currentPolicy == GraphExecutionPolicy::FILTER_NODES_ASYNC) {
       for (auto *n : m_primaryNodes) {
         if (n->type() == NodeType::MAPPER) {
-          auto *mn = (MapperNode *)n;
+          auto *mn = static_cast<MapperNode *>(n);
           mn->update();
           if (!mn->isMapperEmpty())
             m_numVisibleMappers++;
