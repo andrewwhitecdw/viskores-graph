@@ -80,7 +80,7 @@ const std::vector<anari::Instance> &ExecutionGraph::getANARIInstances() const
 }
 
 void ExecutionGraph::update(
-    GraphExecutionPolicy policy, GraphUpdateCallback _cb)
+    GraphExecutionPolicy policy, GraphUpdateCallback callback)
 {
   if (m_isUpdating && policy == GraphExecutionPolicy::FILTER_NODES_ASYNC)
     sync();
@@ -94,7 +94,7 @@ void ExecutionGraph::update(
   m_isUpdating = true;
   m_currentPolicy = policy;
 
-  auto doUpdate = [&, cb = std::move(_cb)]() {
+  auto doUpdate = [&, cb = std::move(callback)]() {
     while (needsToUpdate()) {
       m_numVisibleMappers = 0;
       m_instances.clear();
