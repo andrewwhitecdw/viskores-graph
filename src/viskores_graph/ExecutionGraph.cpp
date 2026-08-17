@@ -38,6 +38,9 @@ size_t ExecutionGraph::getNumberOfNodes() const
 
 Node *ExecutionGraph::getNode(size_t i) const
 {
+  if (i >= m_nodes.size()) {
+    return nullptr;
+  }
   return m_nodes[i].get();
 }
 
