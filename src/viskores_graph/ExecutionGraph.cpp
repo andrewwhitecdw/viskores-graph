@@ -45,11 +45,11 @@ void ExecutionGraph::removeNode(int id)
 {
   m_primaryNodes.erase(std::remove_if(m_primaryNodes.begin(),
                            m_primaryNodes.end(),
-                           [&](auto &n) { return n->id() == id; }),
+                           [id](auto &n) { return n->id() == id; }),
       m_primaryNodes.end());
   m_nodes.erase(std::remove_if(m_nodes.begin(),
                     m_nodes.end(),
-                    [&](auto &n) { return n->id() == id; }),
+                    [id](auto &n) { return n->id() == id; }),
       m_nodes.end());
 }
 
